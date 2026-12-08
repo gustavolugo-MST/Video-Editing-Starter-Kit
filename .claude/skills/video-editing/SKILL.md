@@ -9,6 +9,12 @@ Pipeline: Tella (record + rough edit) -> Epidemic Sound (music/SFX, optional) ->
 
 Work inside the "Video Editing" folder (Documents/Video Editing). Raw footage goes in `raw-footage/`. Read `BRAND.md` first; if it says "NOT FILLED IN YET", interview the user before any video work.
 
+## Where the footage is
+
+- If `.setup-complete` is missing, run the `setup` skill first.
+- Footage the user attached or put in `raw-footage/`: copy attached files into `raw-footage/` and work from there. Note iPhone HDR clips need `hdr2sdr.swift` first (Mac only).
+- Tella clean-up (step 2) needs the video to be in Tella. Files attached to a chat cannot be sent to Tella from here, so if the footage exists only locally, tell the user to upload it at https://www.tella.tv/videos (or record via `get_recording_link`), then continue with its video ID. If they use another editor or skip clean-up, run the clip through `scripts/conform.sh` and carry on from step 4 (music), using the clip as `--main`.
+
 ## Layout
 
 ```

@@ -1,4 +1,5 @@
 .DS_Store
+.setup-complete
 raw-footage/*
 !raw-footage/.gitkeep
 projects/*

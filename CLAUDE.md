@@ -2,6 +2,8 @@
 
 This folder is "Video Editing" (Documents/Video Editing). It holds everything for editing videos with Claude.
 
+**First run:** if the file `.setup-complete` does not exist in this folder, run the `setup` skill before anything else. It installs the tools, runs a practice video and builds the brand guide.
+
 **Brand (loaded automatically):** @BRAND.md
 
 If `BRAND.md` still says "NOT FILLED IN YET", interview the user with its questions (one at a time) before any video work, or send them to Claude Design to build a brand guide. Until then, graphics use a neutral dark theme with an indigo accent.
