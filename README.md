@@ -5,17 +5,20 @@ A small, brand-free setup for editing videos with Claude Code.
 ## What you need (and what it costs)
 
 - A paid **Claude** plan that includes Claude Code.
-- A **Tella** account (required: recording and rough edit). Check that your plan includes exports and the Claude connector.
+- A screen recorder and online video editor. I use  **Tella** and [Riverside.io.](https://riverside.com/) depending on the project. Check that your plan includes exports and the Claude connector.
+- Optional: A three-point lighting set up
+- Required: Sound, I use DJI Mic 3 2-Person Compact Wireless Microphone System. If you are in a quiet room you could get away with without using one but you need to have claude and whisper voice correction.
 - An **Epidemic Sound** account (optional: music and sound effects).
-- A Mac with Homebrew. Everything else in this kit is free.
+- A Mac with Homebrew. (Allows you to install ffmpeg and node for hyperframes) **On Windows instead of a Mac?** Install [WSL](https://learn.microsoft.com/windows/wsl/install) (run `wsl --install` in PowerShell), open the Video Editing folder from inside Ubuntu, and install the tools there with `sudo apt install ffmpeg nodejs npm` in place of the Homebrew step.
+- 
 
 Plans and prices change, so check each site before you sign up.
 
 ## Your "Video Editing" folder
 
-1. On your computer, open **Documents** and create a folder named **Video Editing**.
-2. Unzip this kit and put everything inside that folder.
-3. Always open **this folder** in Claude Code. It's where Claude finds your skill, brand guide, scripts, and saved styles, and where it saves your finished videos.
+1. In claude code, connect the chat to your computer. Have claude create these folders under this directory. In **Documents**, create 7 folders.  Main folders  **Video Editing**. Inside this folder created folders named; raw-footage,  scripts, export (finished files), thumbnails, skills and brand guide. Alternatively, you can use your Terminal to create the directory. commands: cd documents, mkdir "video editing", mkdir (folder names). You could obviously do this manually inside of your documents folder as well. 
+2. Unzip this kit and put everything inside that folder. (have claude put this kit inside of that folder)
+3. Before editing a video, always connect **this folder** in Claude Code. It's where Claude finds your skills, brand guide, scripts, and saved styles, and where it saves your finished videos.
 4. Put your raw footage in the `raw-footage/` folder inside it, so Claude can find your clips by name.
 
 The skill is called **video editing** (`.claude/skills/video-editing/SKILL.md`). Start a chat with `/video-editing` or just say "edit video X".
@@ -26,6 +29,7 @@ The skill is called **video editing** (`.claude/skills/video-editing/SKILL.md`).
 2. Install the tools: `brew install ffmpeg node`
 3. Connect these in Claude (Settings → Connectors):
    - **Tella** (required)
+   - **Riverside** (required)
    - **Epidemic Sound** (optional)
 4. Install the HyperFrames skills (motion graphics): run `npx hyperframes skills update` in this folder, then restart Claude Code so they load.
 5. Check everything is installed: `scripts/check-setup.sh`
@@ -35,7 +39,7 @@ The skill is called **video editing** (`.claude/skills/video-editing/SKILL.md`).
 ## Recording setup
 
 **Video**
-- DSLR: 24mm lens at f/3.2, 4K, 30 fps.
+- DSLR Option: 24mm lens at f/3.2, 4K, 30 fps.
 - Or an iPhone: Settings → Camera → Record Video → 4K at 30 fps.
 - Keep 30 fps everywhere. The scripts export at 30 fps, so mixing frame rates causes stutter.
 
@@ -66,13 +70,13 @@ The skill is called **video editing** (`.claude/skills/video-editing/SKILL.md`).
 
 ## Privacy before you post
 
-Blur anything that identifies a person or place unless you have permission: house numbers, street signs, license plates, documents, and other people's faces (especially kids). `scripts/blur.py` does this.
+Blur anything that identifies a person or place unless you have permission: house numbers, street signs, license plates, documents, and other people's faces (especially kids). `scripts/blur.py` does this. also blur out all account id, ip address or identifiable account information.
 
 ## Save your edits as skills (important)
 
 Your markdown (`.md`) files are the most important part of working with Claude.
 
-- When you like a version of your video, tell Claude: "create a skill / style .md file for this edit." It saves the settings (captions, music level, graphics, pacing) in the `styles/` folder so you don't have to explain them again.
+- When you like a version of your video, tell Claude: "create a skill / style .md file for this edit in my video editing style and add it" It saves the settings (captions, music level, graphics, pacing) in the `styles/` folder so you don't have to explain them again.
 - For each new video, open a **new chat** and point Claude to the skills or style files you want. Claude reads only those instead of a long chat history, which cuts token usage.
 
 ## Use
